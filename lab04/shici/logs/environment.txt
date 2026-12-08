@@ -1,0 +1,8 @@
+/home/pwuser/workspace/lab04/shici
+Python 3.12.3
+Scrapy 2.19.0
+data
+logs
+scrapy.cfg
+shici
+tangshi

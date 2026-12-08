@@ -1,0 +1,23 @@
+[
+  {
+    "name": "行宫",
+    "url": "http://www.bspider.top/gushiwen/ts/shiwenv_45c396367f59",
+    "html": "<div class=\"contson\" id=\"contson45c396367f59\">\n寥落古行宫，宫花寂寞红。<br>白头宫女在，闲坐说玄宗。\n</div>",
+    "content": "寥落古行宫，宫花寂寞红。白头宫女在，闲坐说玄宗。",
+    "一致": true
+  },
+  {
+    "name": "杂诗",
+    "url": "http://www.bspider.top/gushiwen/ts/shiwenv_8d889937d1fe",
+    "html": "<div class=\"contson\" id=\"contson8d889937d1fe\">\n君自故乡来，应知故乡事。<br>来日绮窗前，寒梅著花未？\n</div>",
+    "content": "君自故乡来，应知故乡事。来日绮窗前，寒梅著花未？",
+    "一致": true
+  },
+  {
+    "name": "哥舒歌",
+    "url": "http://www.bspider.top/gushiwen/ts/shiwenv_94eb5d41fec6",
+    "html": "<div class=\"contson\" id=\"contson94eb5d41fec6\">\n北斗七星高，哥舒夜带刀。<br>至今窥牧马，不敢过临洮。\n</div>",
+    "content": "北斗七星高，哥舒夜带刀。至今窥牧马，不敢过临洮。",
+    "一致": true
+  }
+]
