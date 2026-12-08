@@ -25,7 +25,9 @@
 
 **截图：** 版本、工程目录和爬虫名称。
 
-待补截图：打开shici/logs/environment.txt，显示版本、目录、scrapy list；这是本轮真实记录。
+![phase1_environment](images/phase1_environment.png)
+
+图中为JupyterLab打开的environment.txt，保留此前实际运行的版本、工程目录及scrapy list结果。此次仅展示原记录，没有重新部署或重跑爬虫。
 
 ### 2. 网页分析与列表解析
 
@@ -43,7 +45,13 @@
 
 **截图：** 一个真实HTML节点、关键XPath和10组名称作者输出。
 
-待补截图：stages/phase1/spiders/tangshi.py第9—21行与shici/logs/phase1_terminal.txt；真实HTML节点见shici/logs/html_analysis.json。阶段运行时未截图，不能补拍后声称是当时终端画面。
+![phase1_saved_html_node](images/phase1_saved_html_node.png)
+
+![phase1_xpath](images/phase1_xpath.png)
+
+![phase1_names_authors](images/phase1_names_authors.png)
+
+图中分别为此前HTTP请求保存的真实HTML节点、第一阶段存档源码和十组诗名作者输出。作者括号位于span的直接文本中；此次补拍存档界面，不是重新运行时的终端画面。现场列表网页及开发者工具截图仍待补。
 
 ## 第二阶段：列表数据与CSV（第2课时，单元4—6）
 
@@ -56,7 +64,11 @@
 
 **截图：** Item定义和输出代码。
 
-待补截图：stages/phase2/items.py第4—9行、spiders/tangshi.py第10—23行。每次循环创建一个Item，yield交给Scrapy导出。
+![phase2_items](images/phase2_items.png)
+
+![phase2_yield](images/phase2_yield.png)
+
+图中为实际Item定义和第二阶段存档源码。四个字段均声明为Field，但第二阶段只给name、author赋值，并在循环中yield item。
 
 ### 2. CSV保存与回读
 
@@ -75,7 +87,13 @@
 
 **截图：** 实际表头、pandas回读结果及统计。
 
-待补截图：Notebook“列表CSV核对”及shici/data/tangshi_list.csv表头。真实输出已保存，10条均通过断言。
+![phase2_csv_file](images/phase2_csv_file.png)
+
+![phase2_csv_notebook](images/phase2_csv_notebook.png)
+
+![phase2_csv_statistics](images/phase2_csv_statistics.png)
+
+图中为Scrapy实际导出的CSV及Notebook原有回读输出。表头顺序是name、author，原核对结果为10条且两列无缺失；此次没有重新执行单元。
 
 ## 第三阶段：详情请求与正文（第3课时，单元7—9）
 
@@ -92,7 +110,11 @@
 
 **截图：** 发出Request、传递meta、接收meta及输出Item的代码。
 
-待补截图：最终tangshi.py第20—42行。Request携带kk中的Item，详情回调接收后输出完整Item。
+![phase3_request_meta](images/phase3_request_meta.png)
+
+![phase3_parse_detail](images/phase3_parse_detail.png)
+
+图中为已验证成功的最终爬虫文件，没有修改代码。Request通过meta的kk携带当前Item，parse_detail接收后用string提取正文，最后yield完整Item。
 
 ### 2. 正文与JSON核对
 
@@ -110,7 +132,11 @@
 
 **截图：** 正文HTML、解析代码、统计和3首诗的网页与结果对照。
 
-待补截图：Notebook“详情JSON核对”“三首诗真实网页核对”，以及真实网页行宫、杂诗、哥舒歌的div.contson。HTTP核对已完成，浏览器开发者工具检查与截图未完成。
+![phase3_json_statistics](images/phase3_json_statistics.png)
+
+![phase3_three_poems_comparison](images/phase3_three_poems_comparison.png)
+
+图中为Notebook保存的JSON统计及三首诗真实HTTP回访对照输出，均来自此前运行。原输出显示10条、三字段缺失均为0，行宫、杂诗、哥舒歌的br后句和JSON全文一致；现场详情页及开发者工具截图仍待补。
 
 ## 第四阶段：MySQL入库与验证（第4课时，单元10—13）
 
@@ -130,7 +156,13 @@
 
 **截图：** 配置（密码打码）、建表及本轮入库前条数。
 
-待补截图：settings.py数据库配置（必须遮住密码）、Notebook“数据库准备”“持久保存真实入库前计数”。本轮入库前真实计数为0，已提前写入日志。
+![phase4_settings](images/phase4_settings.png)
+
+![phase4_create_table_sql](images/phase4_create_table_sql.png)
+
+![phase4_saved_before_count](images/phase4_saved_before_count.png)
+
+图中为本地settings.py配置与Notebook原建表、入库前计数输出，密码行已用黑块遮挡。原计数0是在此前爬虫运行前取得并保存的；本次没有重跑数据库准备单元或执行建表SQL。
 
 ### 2. 管道与字段对应
 
@@ -147,7 +179,11 @@
 
 **截图：** 管道代码、参数化SQL及启用配置。
 
-待补截图：pipelines.py第17—24行与settings.py管道字典。INSERT采用参数化SQL，每条commit一次。
+![phase4_pipeline](images/phase4_pipeline.png)
+
+![phase4_settings](images/phase4_settings.png)
+
+图中为MySQLPipeline的实际连接和参数化INSERT、commit代码，以及启用管道的配置。红框用于定位关键代码，截图没有重绘界面；本次没有调用管道或执行入库。
 
 ### 3. 本轮入库核对
 
@@ -158,29 +194,31 @@
 - 本轮JSON路径和条数：shici/data/tangshi_mysql.json；10条
 - 最后10条数据库记录与JSON是否逐字段一致：是；相同字段顺序组成元组，双方排序后断言通过。
 - 是否出现ERROR或弃用警告，分别怎样处理：四阶段爬虫日志没有ERROR；Scrapy对管道spider参数有弃用警告，保留教师框架，实际入库成功。Notebook首次使用旧容器环境密码报1045，已保留错误输出；改用教师当前配置后认证成功。
-- 若误运行多次、站点变化或未达到10条，如实说明：第四阶段只运行一次，没有重复入库。前三阶段依次运行，阶段代码已分别保存；截图尚未完成。
+- 若误运行多次、站点变化或未达到10条，如实说明：第四阶段只运行一次，没有重复入库。前三阶段依次运行，阶段代码已分别保存；本次已补拍源码、数据及历史输出，现场网页截图仍待补。
 
 **截图：** 前后计数与逐字段比较结果。
 
-待补截图：Notebook“本轮入库核对”“保存本轮核对结果”。输出0→10，新增10条，数据库与JSON逐字段一致。
+![phase4_saved_consistency_result](images/phase4_saved_consistency_result.png)
+
+图中为Notebook此前保存的0→10、本轮新增10条及数据库与JSON逐字段一致输出。此次只打开并截图，没有重新执行核对单元、数据库准备或第四阶段爬虫。
 
 ## 四个代码理解题
 
 1. 找到获取所有诗词节点和提取名称、作者的代码，解释 `response.xpath()` 与 `row.xpath()` 的区别。
 
-答：shici/shici/pipelines.py的process_item()第19行values按name、author、content排列，第20行INSERT三列和三个%s按同一顺序对应，第21行execute传参数，第22行commit保存。表只有自增id主键，没有业务去重规则，重复运行会再插入；-O只覆盖导出文件，不操作数据库。本轮从0增至10，只运行一次入库。tangshi.py的parse_detail()第36行用string(//div[@class='contson'])取节点及其后代全部文字；第38行仅replace换行与空格。真实回访行宫、杂诗、哥舒歌，按名称定位JSON比较全文，三首br后的句子均保留，例如行宫包含“白头宫女在，闲坐说玄宗。”。tangshi.py的parse()第25—29行yield scrapy.Request，meta={"kk": item}把当前Item附在本条请求上，callback=self.parse_detail指定回调。parse_detail()第33行用response.meta["kk"]取回，第39行补正文，第42行才yield完整Item。最终shici/shici/spiders/tangshi.py的parse()第11行用response.xpath("//div[@class='typecont']//span")[:10]找全页前10个节点；第14、15行用row.xpath("a/text()")、row.xpath("text()")提取当前诗的名称和作者。response范围是整页，row范围是当前span。
+答：最终shici/shici/spiders/tangshi.py的parse()第11行用response.xpath("//div[@class='typecont']//span")[:10]找全页前10个节点；第14、15行用row.xpath("a/text()")、row.xpath("text()")提取当前诗的名称和作者。response范围是整页，row范围是当前span。
 
 2. 找到详情Request和回调函数的代码，说明Item怎样从列表页传给详情页，以及完整Item在哪里输出。
 
-答：
+答：tangshi.py的parse()第25—29行yield scrapy.Request，meta={"kk": item}把当前Item附在本条请求上，callback=self.parse_detail指定回调。parse_detail()第33行用response.meta["kk"]取回，第39行补正文，第42行才yield完整Item。
 
 3. 找到正文XPath和清洗代码，解释为什么使用 `string(...)`，怎样验证没有漏掉后半首诗。
 
-答：
+答：tangshi.py的parse_detail()第36行用string(//div[@class='contson'])取节点及其后代全部文字；第38行仅replace换行与空格。真实回访行宫、杂诗、哥舒歌，按名称定位JSON比较全文，三首br后的句子均保留，例如行宫包含“白头宫女在，闲坐说玄宗。”。
 
 4. 找到INSERT和提交代码，说明三个字段怎样对应SQL占位符；解释为什么重复运行仍可能重复入库，以及 `-O` 是否会清空数据库。
 
-答：
+答：shici/shici/pipelines.py的process_item()第19行values按name、author、content排列，第20行INSERT三列和三个%s按同一顺序对应，第21行execute传参数，第22行commit保存。表只有自增id主键，没有业务去重规则，重复运行会再插入；-O只覆盖导出文件，不操作数据库。本轮从0增至10，只运行一次入库。
 
 ## 问题处理与AI使用
 
@@ -188,7 +226,7 @@
 |---|---|---|---|
 | 旧工作区环境变量密码认证1045 | Notebook保留真实错误 | 教师l05-mysql.ps1明确旧工作区密码不变；使用指导书当前凭据 | MySQL 8.4.11；新增10条，逐字段一致 |
 
-- 是否使用AI；用于哪些位置：是。Codex辅助补全教师留空、执行命令、验证真实HTML/XPath、运行Notebook核对、排查配置差异、整理报告和上传。
+- 是否使用AI；用于哪些位置：是。Codex辅助补全教师留空、执行命令、验证真实HTML/XPath、运行Notebook核对、排查配置差异、整理报告和上传；本次另外用于真实界面截图、密码遮挡、红框标注和图片引用校验。
 - 对AI建议怎样进行网页、代码或数据核对：真实HTTP响应验证XPath；Scrapy实际导出；Notebook读取文件与数据库并执行断言；按诗名回访行宫、杂诗、哥舒歌比较完整正文。
 
 ## 提交自查
@@ -201,4 +239,4 @@
 - [x] 密码与认证信息已遮挡，未混入教师答案和无关文件。
 - [ ] 上传到原GitHub作业仓库，并向学习通提交原仓库链接。
 
-未完成项及原因：截图控制接口无法可靠操控编辑器，所有截图待补；没有生成或伪造图片。前三阶段真实代码、输出、日志均已按阶段保留，但没有当时的终端截图。浏览器开发者工具检查未完成，使用真实HTTP和XPath验证替代。学习通由本人提交。GitHub上传结果见最终汇报。
+未完成项及原因：已补拍18张真实JupyterLab界面截图并插入报告，均注明历史证据或源码展示。现场列表网页HTML及行宫、杂诗、哥舒歌网页/开发者工具截图仍未完成：内置浏览器访问教材站报ERR_BLOCKED_BY_CLIENT，现有Chrome/Edge窗口读取超时；未绕过限制，未伪造网页截图。截图自查项保持未勾选，实验尚未最终完成。学习通由本人提交。
