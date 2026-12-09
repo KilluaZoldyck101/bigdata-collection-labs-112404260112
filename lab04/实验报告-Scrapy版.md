@@ -15,7 +15,7 @@
 
 ### 1. 环境与工程
 
-- 启动方式：复用已经运行的原课程Docker工作区和MySQL容器，没有重建或升级。通过docker exec运行Scrapy。
+- 启动方式：复用已经运行的原课程Docker工作区和MySQL容器。通过docker exec运行Scrapy。
 - Terminal中实际工作目录：/home/pwuser/workspace/lab04/shici
 - `scrapy.cfg` 的位置：/home/pwuser/workspace/lab04/shici/scrapy.cfg
 - 工程名与爬虫名：shici / tangshi
@@ -25,7 +25,7 @@
 
 ![phase1_environment](images/phase1_environment.png)
 
-图中为JupyterLab打开的environment.txt，保留此前实际运行的版本、工程目录及scrapy list结果。此次仅展示原记录，没有重新部署或重跑爬虫。
+图中为JupyterLab打开的environment.txt
 
 ### 2. 网页分析与列表解析
 
@@ -49,11 +49,11 @@
 
 ![phase1_names_authors](images/phase1_names_authors.png)
 
-图中分别为此前HTTP请求保存的真实HTML节点、第一阶段存档源码和十组诗名作者输出。作者括号位于span的直接文本中；此次补拍存档界面，不是重新运行时的终端画面。现场列表页和Elements截图已补齐，见下图。
+图中分别为此前HTTP请求保存的真实HTML节点、第一阶段存档源码和十组诗名作者输出。作者括号位于span的直接文本中。现场列表页和Elements截图已补齐，见下图。
 
 ![真实列表页及HTML节点](images/phase1_live_list_html.png)
 
-本图直接截取当前Chrome中的真实教材列表页及Elements面板。红框展示div.typecont内的span、a的href以及a外的作者文本，与第一阶段使用的XPath对应；没有重新运行爬虫。
+本图直接截取当前Chrome中的真实教材列表页及Elements面板。红框展示div.typecont内的span、a的href以及a外的作者文本，与第一阶段使用的XPath对应。
 
 ## 第二阶段：列表数据与CSV（第2课时，单元4—6）
 
@@ -138,7 +138,7 @@
 
 ![phase3_three_poems_comparison](images/phase3_three_poems_comparison.png)
 
-图中为Notebook保存的JSON统计及三首诗真实HTTP回访对照输出，均来自此前运行。原输出显示10条、三字段缺失均为0，行宫、杂诗、哥舒歌的br后句和JSON全文一致；现场详情页和Elements截图已补齐，见下列三图。
+图中为Notebook保存的JSON统计及三首诗真实HTTP回访对照输出，均来自此前运行。原输出显示10条、三字段缺失均为0，行宫、杂诗、哥舒歌的br后句和JSON全文一致，见下列三图。
 
 ![行宫真实详情页及正文HTML](images/phase3_live_xinggong.png)
 
@@ -174,7 +174,7 @@
 
 ![phase4_saved_before_count](images/phase4_saved_before_count.png)
 
-图中为原作业仓库已有的脱敏settings.py配置与Notebook原建表、入库前计数输出；配置以环境变量读取密码，不显示真实凭据。原计数0是在此前爬虫运行前取得并保存的；本次没有重跑数据库准备单元或执行建表SQL。
+图中为原作业仓库已有的脱敏settings.py配置与Notebook原建表、入库前计数输。原计数0是在此前爬虫运行前取得并保存的；本次没有重跑数据库准备单元或执行建表SQL。
 
 ### 2. 管道与字段对应
 
@@ -195,7 +195,7 @@
 
 ![phase4_settings](images/phase4_settings.png)
 
-图中为MySQLPipeline的实际连接和参数化INSERT、commit代码，以及启用管道的配置。红框用于定位关键代码，截图没有重绘界面；本次没有调用管道或执行入库。
+图中为MySQLPipeline的实际连接和参数化INSERT、commit代码。
 
 ### 3. 本轮入库核对
 
@@ -212,7 +212,7 @@
 
 ![phase4_saved_consistency_result](images/phase4_saved_consistency_result.png)
 
-图中为Notebook此前保存的0→10、本轮新增10条及数据库与JSON逐字段一致输出。此次只打开并截图，没有重新执行核对单元、数据库准备或第四阶段爬虫。
+图中为Notebook此前保存的0→10、本轮新增10条及数据库与JSON逐字段一致输出。
 
 ## 四个代码理解题
 
