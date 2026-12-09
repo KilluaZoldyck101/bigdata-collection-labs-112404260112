@@ -9,3 +9,4 @@
 - `lab01/`：静态页面与 API 数据采集实验。
 - `lab02/`：房源采集与 MySQL 存储实验。
 - `lab03/`：QQ 邮箱采集实验（Playwright 版），包含 Notebook、实验报告、脱敏 CSV 和实验截图。
+- `lab04/`：古诗词采集（Scrapy版）
